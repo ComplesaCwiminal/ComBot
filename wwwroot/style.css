@@ -1,0 +1,667 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@media only screen and (max-height:250px) {
+  .passwordDiv {
+    height: 75% !important;
+  }
+
+  #connectButton {
+    font-size: 12pt;
+    width: 20%; 
+    
+  }
+}
+
+@media only screen and (max-width: 600px) {
+
+    .userName, .listWord {
+        display: none;
+    }
+
+    .channelSelector, .usersBox {
+        width: 50px !important;
+    }
+
+    #chatBox, .commandBox {
+        width: calc(100vw - (50px * 2)) !important;
+    }
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24
+}
+
+button {
+    padding: 1%;
+    background-color: var(--defaultButtonColor);
+    color: var(--textColor);
+    border-style: solid;
+    border-top-style: none;
+    border-bottom-style: none;
+    border-width: 1px;
+    border-color: var(--navbarSeperators);
+    font-size: 16pt;
+    font-weight: 500;
+}
+
+:root {
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    --defaultButtonColor: #4a4a51;
+    --textColor: #e8e8e8;
+    --pageBGColor: #4a4a51;
+    --navbarBG: #4a4a51;
+    --navbarHeader: #5e5e65;
+    --navbarSeperators: #00000031;
+    --dropshadowColor: #575757;
+    --navbarhover: #ffffff1f;
+    --connectBarColor: #51515a;
+    --ConnectButtonConnected: #72d66b;
+    --ConnectButtonConnectedHover: #6db668;
+    --ConnectButtonConnecting: #f0dd66;
+    --ConnectButtonConnectingHover: #d0c36c;
+    --ConnectButtonDisconnected: #e43a3a;
+    --ConnectButtonDisconnectedHover: #ce3b3b;
+    --ChannelandUserBoxBackground: #44454e;
+    --ChannelandUserBoxBorder: #00000045;
+    --audioPanelBackground: #575757;
+    --audioPanelBorderColor: #00000038;
+    --TextInputBackground: #ffffff21;
+    --TextSubmitBackground: #1b70b1;
+    --postTimeColor: #9c9c9c;
+    --connectBarHeight: 12.5vh;
+    --PanelWidth: 60%;
+    --PanelHeight: 45%;
+    --selectedButtonColor: #ffffff23;
+    --blockerColor: #0000003f;
+    --passwordPanelColor: #51515a;
+    --passwordInputBGcolor: #00000021;
+    --passwordInputBGcolorHover: #00000016;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0000003a;
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #323232;
+    }
+
+.brandContainer {
+    width: 25%;
+    padding: 5%;
+}
+
+.loginContainer {
+    height: 90%;
+    width: 100%;
+    padding: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: flex-start;
+}
+
+.roleSeperator {
+}
+
+.pwSubmit {
+    background-color: yellowgreen;
+    padding: 8px;
+    border-radius: 3px;
+    font-size: 14pt;
+}
+
+
+.userNameInput, .pwInput {
+    background-color: var(--passwordInputBGcolor) !important;
+    border-style: solid;
+    border-color: var(--navbarSeperators);
+    border-width: 1px;
+    width: 90%;
+    height: 15%;
+    margin: 7.5px;
+    border-radius: 7.5px;
+    color: var(--textColor) !important;
+}
+
+.pageBlocker {
+    color: var(--textColor);
+    position: absolute;
+    display: flex;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    background-color: var(--blockerColor);
+    justify-content: center;
+    flex-wrap: nowrap;
+    align-items: center;
+    backdrop-filter: blur(3px);
+}
+
+.passwordDiv {
+    display: flex;
+    width: 45%;
+    height: 35%;
+    background-color: var(--passwordPanelColor);
+    border-radius: 15px;
+    padding: 10px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+}
+
+.confirmationPopup {
+    position: absolute;
+    background-color: grey;
+    z-index: 100;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus, input:-internal-autofill-selected {
+    background-color: unset !important;
+    color: unset !important;
+}
+
+.PanelButtonContainer {
+    display: flex;
+    padding: 5px;
+}
+
+.PanelHeader {
+    cursor: move;
+    z-index: 999;
+    height: 7.5%;
+    background-color: #ffffff5f;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: black;
+    align-items: center;
+    padding: 1.5px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+    .PanelHeader.p {
+        color: black;
+    }
+
+.Panel {
+    border-radius: 10px;
+    z-index: 998;
+    width: var(--PanelWidth);
+    height: var(--PanelHeight);
+    background-color: grey;
+    position: absolute;
+    left: calc((100vw - var(--PanelWidth)) / 2);
+    top: calc((100vh - var(--PanelHeight)) / 2);
+}
+
+.postTime {
+    color: var(--postTimeColor);
+    font-size: 10pt;
+    vertical-align: text-bottom;
+}
+
+button.material-symbols-outlined {
+    margin:1px;
+}
+
+.userBarContainer:hover {
+    background-color: #ffffff12;
+}
+
+.userContainer, .userBarContainer {
+    vertical-align: middle;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.categoryListItem {
+    font-size: 14pt;
+    font-weight: 600;
+}
+
+.userBarContainer {
+    margin-left: 5%;
+}
+
+.userIcon, .messageUserIcon {
+    border-radius: 50px;
+    border-style: solid;
+    border-color: var(--navbarSeperators);
+    border-width: 1.75px;
+    flex-shrink: 0;
+}
+
+.messageUserIcon {
+    width: 50px;
+    height: 50px;
+}
+
+.userIcon, .iconImageMask, .userIconImage {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.audioContainer {
+    background-color: var(--audioPanelBackground);
+    width: 75%;
+    padding-left: 5px;
+    padding: 7.5px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--audioPanelBorderColor);
+    border-radius: 10px;
+}
+
+.messageAudio {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.messageInput, .messageSendButton {
+    background-color: var(--TextInputBackground);
+    border-style: none;
+    border-radius: 10px;
+    color: var(--textColor);
+    font-size: 12pt;
+}
+
+.messageInput {
+    width: 95%;
+    margin-right: 2.5px;
+}
+
+.messageSendButton {
+    width: 40px;
+    height: 40px;
+    margin-right: 2px;
+    background-color: var(--TextSubmitBackground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.messageImage {
+    border-style: solid;
+    border-color: var(--navbarSeperators);
+    border-width: 1px;
+}
+
+li {
+    width: 100%;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: var(--pageBGColor);
+}
+
+body {
+    user-select: none;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+p {
+    margin: 0px;
+    display: block;
+}
+
+
+a {
+    margin: 0px;
+    color: var(--textColor);
+}
+
+.pageContent {
+    padding: 0px;
+    height: 100%;
+    width: 100%;
+    color: whitesmoke;
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.TitlebarWhitespace {
+    border-style: none;
+    width: 5vh;
+    height: 5vh;
+    margin: 5px;
+    left: 0px;
+}
+
+.navbarButton {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    width: 5vh;
+    height: 5vh;
+    margin: 5px;
+    margin-top: 9px;
+    left: 0px;
+    padding: 0px;
+    animation-name: unset;
+    position: absolute;
+    z-index: 99;
+}
+
+.navbarOpen, .navbarClosed {
+    display: block;
+    overflow-x: hidden;
+    margin: 0px;
+    position: fixed;
+    height: 100%;
+    width: 15%;
+    z-index: 20;
+    top: 0;
+    /* Stay at the top */
+    left: 0;
+    background: var(--navbarBG);
+    filter: drop-shadow(1px 3px 2px var(--dropshadowColor));
+    animation-duration: 1.25s;
+    animation-fill-mode: both;
+    animation-timing-function: ease-out;
+    animation-delay: -0.25s;
+}
+
+.navbarClosed {
+    animation-name: exitFrameLeft;
+}
+
+.navbarOpen {
+    animation-name: enterFrameLeft;
+}
+
+.navbarHeader {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    padding: 5px;
+    margin: 0px;
+    height: 0%;
+    background: var(--navbarHeader);
+    align-items: center
+}
+
+.navbarItem {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    display: block;
+    border-radius: 15px;
+}
+
+.navbarSeperator {
+    border-bottom-color: var(--navbarSeperators);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    margin: 0px;
+    margin-left: 15px;
+    margin-right: 15px;
+    padding: 0px;
+}
+
+.navbarItem:hover {
+    background-color: var(--navbarhover);
+}
+
+.connectBar {
+    font-size: 150%;
+    overflow-y: hidden;
+    background-color: var(--connectBarColor);
+    display: flex;
+    justify-content: space-between;
+    width: 99.0vw;
+    height: var(--connectBarHeight);
+    /* padding-right: calc(5% + 5px); */
+    padding-left: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    align-content: center;
+    position: absolute;
+    z-index: 1;
+    margin: auto;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #00000000;
+    border-bottom-color: var(--navbarSeperators);
+    line-height: calc(var(--connectBarHeight) / 2);
+    align-items: center;
+}
+
+.connectStatus {
+    justify-self: end;
+}
+
+.chatWindow {
+    display: flex;
+    width: 100%;
+    height: 94%;
+    margin-top: calc(var(--connectBarHeight));
+    user-select: unset;
+    white-space: pre;
+    flex-direction: row;
+}
+
+.connectButtonDC,
+.connectButtonConnecting,
+.connectButtonConnected {
+    font-size: 150%;
+    height: 100%;
+    width: 25%;
+    margin-right: 10px;
+    border-radius: 25px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--navbarSeperators);
+    color: black;
+}
+
+.connectButtonDC {
+    background-color: var(--ConnectButtonDisconnected);
+}
+
+.connectButtonConnecting {
+    background-color: var(--ConnectButtonConnecting);
+}
+
+.connectButtonConnected {
+    background-color: var(--ConnectButtonConnected);
+}
+
+.connectButtonDC:hover {
+    background-color: var(--ConnectButtonDisconnectedHover);
+}
+
+.connectButtonConnecting:hover {
+    background-color: var(--ConnectButtonConnectingHover);
+}
+
+.connectButtonConnected:hover {
+    background-color: var(--ConnectButtonConnectedHover);
+}
+
+#chatBox, .commandBox {
+    user-select: text;
+    margin: 0px;
+    width: 70%;
+    height: 93%;
+    display: flex;
+    align-items: center;
+    flex-direction: column-reverse;
+    align-content: space-around;
+    flex-wrap: nowrap;
+}
+
+.commandBox {
+    margin-top: 15px;
+    display: none;
+    justify-content: space-evenly;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+}
+
+.channelSelector, .usersBox {
+    width: 15%;
+    height: 100%;
+    background-color: var(--ChannelandUserBoxBackground);
+    border-color: var(--ChannelandUserBoxBorder);
+    border-style: solid;
+    border-width: 1px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.usersBox {
+    margin-top: 1.4vh;
+    padding-top: 5px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+#messageLog {
+    white-space: pre-wrap;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    margin-left: 15px;
+    margin-right: 15px;
+    overflow-wrap: break-word;
+    color: var(--textColor);
+}
+
+.commandContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.commandBackButton {
+    align-self: flex-start;
+}
+
+.serverImage {
+    border-radius: 50px;
+    margin-right: 5px;
+}
+
+.listClickable, .listClickable_clicked {
+    font-size: 12pt;
+    font-weight: 400;
+    background: #00000012;
+    padding-top: 2.5%;
+    border-top-style: solid;
+    border-width: 1px;
+    border-color: var(--navbarSeperators);
+    padding-bottom: 2.5%;
+    overflow: hidden;
+    overflow: hidden;
+    display: flex;
+    align-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: contain;
+}
+
+.listClickable_clicked {
+    background: var(--selectedButtonColor);
+}
+
+.listClickable:hover {
+    background: #ffffff12
+}
+
+.channelSelector {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 1%;
+}
+
+.MessageContents {
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.userName {
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 2px;
+    text-align: left;
+    overflow: hidden;
+}
+
+div#messageBox {
+    width: 100%;
+    padding: 2px;
+    display: flex;
+}
+
+@keyframes exitFrameLeft {
+    from {
+        left: 0px;
+    }
+
+    to {
+        left: -100%;
+    }
+}
+
+@keyframes enterFrameLeft {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 0px;
+    }
+}

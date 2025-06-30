@@ -1,0 +1,21 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vscode
+/Audio
+/.vs
+/bin
+/Misc
+/obj
+/audio log 892177392272023562.pcm
+*.7z
+/secrets.json
+/Bot Log.txt
+/Secrets.json
+/Secrets.json
+/Secrets.json
+publish
+PointsDatabase.json
+Passwords.json
+combot.csproj.user

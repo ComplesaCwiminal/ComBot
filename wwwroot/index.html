@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Web Portal Test v1.1a</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+    <script src="script.js"></script>
+    <div id ="pageBlocker" class="pageBlocker">
+        <div class="passwordDiv">
+            <div class="loginContainer">
+                <label class="pwDivLabels">Username:</label>
+                <input id="userNameInput" class="userNameInput">
+                <br>
+                <label class="pwDivLabels">Password:</label>
+                <input type="password" id="pwInput" class="pwInput">
+                <br>
+                <div class="loginButtons">
+                    <button id="pwSubmit" class="pwSubmit" onclick="login()">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="theContent" class="pageContent">
+        <button onclick="toggleNavbar()" class="navbarButton"><i class="material-symbols-outlined">reorder</i></button>
+        <div class="connectBar">
+            <button class="connectButtonDC" id="connectButton" onclick="toggleConnection()">Connect</button>
+            <p id="connectStatus" class="connectStatus">Status: Disconnected</p>
+        </div>
+        <div id="chatwindow" class="chatWindow">
+            <ul id="channelSelector" class="channelSelector">
+            </ul>
+            <div id="chatBox">
+                <div class="messageBox" id="messageBox" >
+                    <input type="text" class="messageInput" id="messageInput"></input>
+                    <button type="submit" id="messageSendButton" class="messageSendButton" onclick="sendMessage()">
+                    <i class="material-symbols-outlined">send</i>
+                    </button>
+                </div>
+                <ul id="messageLog">
+                    <li>placeholder</li>
+                </ul>
+            </div>
+            <div id="commandBox" class="commandBox">
+            </div>
+            <div id="usersBox" class="usersBox">
+
+            </div>
+        </div>
+        <div id="aNavbar" class="navbarOpen">
+            <ul>
+                <li>
+                    <div id="NavbarHeader" class="navbarHeader">
+                        <hr class="TitlebarWhitespace">
+                        <p>Menus</p>
+                    </div>
+                </li>
+                <li><a class="navbarItem" onclick="setToChatView()">Chat</a></li>
+                <hr class="navbarSeperator"></hr>
+                <li><a class="navbarItem" onclick="setToCommandView()">Commands</a></li>
+                <hr class="navbarSeperator"></hr>
+                <li><a class="navbarItem" onclick="OpenPanel('Settings')">Settings</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

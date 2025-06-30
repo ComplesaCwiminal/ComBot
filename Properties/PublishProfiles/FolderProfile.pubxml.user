@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Programming\combot-websocket\bin\Release\net6.0\publish\</_PublishTargetUrl>
+    <History>True|2024-08-29T01:52:31.2094365Z;True|2024-08-28T03:07:24.8521756-07:00;True|2024-08-28T03:05:52.1210390-07:00;True|2024-08-28T02:48:56.9601283-07:00;True|2024-08-10T00:50:50.1467323-07:00;True|2024-08-10T00:47:47.5843392-07:00;True|2024-08-10T00:41:09.2307251-07:00;True|2024-06-29T22:41:49.3093338-07:00;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

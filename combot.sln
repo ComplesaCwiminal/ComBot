@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34723.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "combot", "combot.csproj", "{89454414-6B37-4986-822F-BA89147876BE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89454414-6B37-4986-822F-BA89147876BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89454414-6B37-4986-822F-BA89147876BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89454414-6B37-4986-822F-BA89147876BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89454414-6B37-4986-822F-BA89147876BE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0E5C7077-0CDA-4E72-9404-DA003343BD9F}
+	EndGlobalSection
+EndGlobal
