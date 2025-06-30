@@ -25,31 +25,31 @@
   <ItemGroup>
     <Compile Remove="Audio\**" />
     <Compile Remove="Misc\**" />
+    <Compile Remove="WWWroot OLD\**" />
     <Content Remove="Audio\**" />
     <Content Remove="Misc\**" />
+    <Content Remove="WWWroot OLD\**" />
     <EmbeddedResource Remove="Audio\**" />
     <EmbeddedResource Remove="Misc\**" />
+    <EmbeddedResource Remove="WWWroot OLD\**" />
     <None Remove="Audio\**" />
     <None Remove="Misc\**" />
+    <None Remove="WWWroot OLD\**" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Passwords.json" />
     <Content Remove="secrets.json" />
   </ItemGroup>
 
   <ItemGroup>
     <None Remove="audio log 892177392272023562.pcm" />
     <None Remove="Bot Log.txt" />
-    <None Remove="WWWroot OLD\index.html" />
     <None Remove="wwwroot.7z" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="botlogicon128px_gaf_icon.ico" />
-    <Content Include="WWWroot OLD\index.html">
-      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
   </ItemGroup>
 
   <ItemGroup>

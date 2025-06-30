@@ -8,6 +8,7 @@ using Discord;
 using combot;
 using Newtonsoft.Json;
 using System.Threading.Channels;
+using System.Net.Mime;
 
 namespace Server.Controllers;
 
@@ -29,6 +30,7 @@ public class IntercomController : ControllerBase
         var cancelToken = new CancellationTokenSource(); // used to cancel Tasks
         byte[] buffer = new byte[8192];
         Log(LogOutputs.All, "WOAH HEY. A CONNECTION???");
+        HttpContext.Response.Headers.TransferEncoding = "chunked";
         if (audioClient.TryGetValue(ulong.Parse(id), out var client))
         {
             var streams = new System.Collections.Generic.Dictionary<ulong, AudioInStream>();
