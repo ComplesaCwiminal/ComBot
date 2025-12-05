@@ -1,4 +1,3 @@
-
 using System.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using System.Runtime.InteropServices;
@@ -93,7 +92,8 @@ namespace combot
 
             var config = new DiscordSocketConfig()
             {
-                GatewayIntents = GatewayIntents.All
+                GatewayIntents = GatewayIntents.All,
+                LogLevel = LogSeverity.Debug
             };
             _client = new DiscordSocketClient(config);
             _staticclient = _client;
@@ -129,6 +129,8 @@ namespace combot
             PosixSignalRegistration.Create(PosixSignal.SIGINT, ExitHandler);
             PosixSignalRegistration.Create(PosixSignal.SIGTERM, ExitHandler);
             var server = new Server.Server(args);
+            Console.BackgroundColor = ConsoleColor.Black;
+            Console.ForegroundColor = ConsoleColor.Green;
             CommandLoop();
 
             ExitHandler();

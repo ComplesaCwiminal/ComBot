@@ -43,6 +43,7 @@ namespace combot.Commands
                 try
                 {
                     vc = await vChannel.ConnectAsync();
+                    vc.Connected += Vc_Connected;
                 } catch(Exception e)
                 {
                     Log(e.Message);
@@ -57,6 +58,12 @@ namespace combot.Commands
 
                     vc.Disconnected += remove;
             });
+        }
+
+        private Task Vc_Connected()
+        {
+            Log("VC CONNECTED!");
+            return null;
         }
 
         public async Task remove(Exception e)

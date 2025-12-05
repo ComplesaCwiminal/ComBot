@@ -21,8 +21,9 @@ public class Server
                 break;
             }
         }
+        #if !DEBUG
         builder.WebHost.UseUrls("http://localhost:49164");
-
+        #endif
         // Add services to the container.
 
         builder.Services.AddControllersWithViews();

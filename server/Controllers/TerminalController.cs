@@ -19,6 +19,7 @@ public class TerminalController : ControllerBase
     private WebSocket webSocket;
     private WebSocket streamWebSocket;
     public static WebSocket staticwebSocket;
+
     private readonly ILogger<TerminalController> _logger;
     private List<Task> commands = new List<Task>();
 

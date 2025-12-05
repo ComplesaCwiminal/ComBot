@@ -2,11 +2,11 @@
   "profiles": {
     "combot": {
       "commandName": "Project",
-      "launchBrowser": false,
+      "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "https://localhost:3880;http://localhost:3879"
+      "applicationUrl": "https://localhost:1234;http://localhost:1235"
     }
   }
 }

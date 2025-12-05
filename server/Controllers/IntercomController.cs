@@ -30,7 +30,6 @@ public class IntercomController : ControllerBase
         var cancelToken = new CancellationTokenSource(); // used to cancel Tasks
         byte[] buffer = new byte[8192];
         Log(LogOutputs.All, "WOAH HEY. A CONNECTION???");
-        HttpContext.Response.Headers.TransferEncoding = "chunked";
         if (audioClient.TryGetValue(ulong.Parse(id), out var client))
         {
             var streams = new System.Collections.Generic.Dictionary<ulong, AudioInStream>();
@@ -48,11 +47,13 @@ public class IntercomController : ControllerBase
                         RedirectStandardInput = true,
                         RedirectStandardOutput = true,
                     });
+                    Log("FFMPEG started guys");
                 }
             };
             client.StreamCreated += async (id, stream) =>
             {
                 addStream(id, stream);
+                Log("Stream created for stream with ID of: " + id);
             };
             client.StreamDestroyed += async (id) =>
             {
@@ -62,11 +63,13 @@ public class IntercomController : ControllerBase
                     if (streams.ContainsKey(id))
                     {
                         streams.Remove(id);
+                        Log("Stream removed for stream with ID of: " + id);
                     }
                     if (ffmpegProcesses.TryGetValue(id, out Process proc))
                     {
                         proc.Kill();
                         ffmpegProcesses.Remove(id);
+                        Log("FFMPEG killed for stream with ID of: " + id);
                     }
                 }
             };
@@ -74,6 +77,9 @@ public class IntercomController : ControllerBase
             {
                 addStream(kv.Key, kv.Value);
             }
+            Log("Added streams from the client");
+
+            Log("Started the loop");
             while (true)
             {
                 var outBuf = new byte[buffer.Length];
